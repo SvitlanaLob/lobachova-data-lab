@@ -8,4 +8,5 @@
 
 11.1 Default Lakehouse clean_silver у PROD: lh_silver з _prod.
 
-lh_gold
+11.1 Джерело air_quality_model у PROD після першого Deploy: з _dev.
+
