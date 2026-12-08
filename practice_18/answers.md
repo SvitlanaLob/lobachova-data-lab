@@ -7,3 +7,5 @@
 11.1 Таблиці в lh_gold PROD після першого Deploy: ні.
 
 11.1 Default Lakehouse clean_silver у PROD: lh_silver з _prod.
+
+lh_gold
