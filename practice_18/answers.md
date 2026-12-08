@@ -5,3 +5,5 @@
 10.2 Метрика, для якої Avg Value = Avg PM2.5: PM2.5.
 
 11.1 Таблиці в lh_gold PROD після першого Deploy: ні.
+
+11.1 Default Lakehouse clean_silver у PROD: lh_silver з _prod.
