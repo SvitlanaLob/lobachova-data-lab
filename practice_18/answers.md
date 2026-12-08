@@ -10,3 +10,4 @@
 
 11.1 Джерело air_quality_model у PROD після першого Deploy: з _dev.
 
+11.3 Джерело air_quality_model у PROD після Data source rule: з _prod.
