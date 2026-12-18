@@ -1,1 +1,31 @@
+services:
+  airflow:
+    image: apache/airflow:3.3.1
+    container_name: airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      # вимикаємо стандартні приклади, щоб відображалися лише власні DAG-и
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # надаємо адміністративний доступ без авторизації для локального навчання
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
 
+    volumes:
+      # зберігаємо службові дані та журнали Airflow між перезапусками
+      - airflow-home:/opt/airflow
+      # підключаємо локальну папку з файлами DAG до контейнера
+      - ./dags:/opt/airflow/dags
+
+    healthcheck:
+      # перевіряємо доступність API Airflow
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/version"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 90s
+
+    restart: unless-stopped
+
+volumes:
+  airflow-home:
