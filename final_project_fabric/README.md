@@ -7,7 +7,34 @@
 Платформа обробляє дані ShopDB, завантажує курси валют НБУ, формує аналітичні таблиці та забезпечує підготовку даних для Power BI.
 
 Архітектура реалізована за принципом Medallion Architecture: Bronze → Silver → Gold.
+## Архітектура рішення
 
+```mermaid
+flowchart TD
+    A["PostgreSQL<br/>ShopDB: 17 tables"]
+    B["NBU API<br/>USD and PLN"]
+
+    C["lh_bronze<br/>Raw data"]
+    D["lh_silver<br/>Cleaned data"]
+    E["lh_gold<br/>6 dimensions + 2 facts"]
+    F["Direct Lake<br/>sm_shop_analytics"]
+    G["Power BI<br/>Analytics report"]
+
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+
+    style A fill:#F0EAFF,stroke:#A78BFA
+    style B fill:#F0EAFF,stroke:#A78BFA
+    style C fill:#DBEAFE,stroke:#60A5FA
+    style D fill:#DBEAFE,stroke:#60A5FA
+    style E fill:#DBEAFE,stroke:#60A5FA
+    style F fill:#D1FAE5,stroke:#34D399
+    style G fill:#FEF3C7,stroke:#F59E0B
+```
 ## 2. Технології
 
 - Microsoft Fabric
